@@ -231,26 +231,27 @@ class NixExporterPlugin extends Plugin {
   }
 
   generateActivateScript() {
+    const nixFile = this.settings.exportFileName;
     return `#!/usr/bin/env bash
 # Obsidian Nix Activation Script
-# Applies settings from obsidian-export.nix to ~/.obsidian/
+# Applies settings from ${nixFile} to ~/.obsidian/
 
 set -euo pipefail
 
-# Find obsidian-export.nix
+# Find ${nixFile}
 if [[ $# -gt 0 ]]; then
   NIX_FILE="$1"
 else
   # Try common locations
-  if [[ -f "$HOME/dotfiles/obsidian-export.nix" ]]; then
-    NIX_FILE="$HOME/dotfiles/obsidian-export.nix"
-  elif [[ -f "/etc/obsidian-export.nix" ]]; then
-    NIX_FILE="/etc/obsidian-export.nix"
-  elif [[ -f "./obsidian-export.nix" ]]; then
-    NIX_FILE="./obsidian-export.nix"
+  if [[ -f "$HOME/dotfiles/${nixFile}" ]]; then
+    NIX_FILE="$HOME/dotfiles/${nixFile}"
+  elif [[ -f "/etc/${nixFile}" ]]; then
+    NIX_FILE="/etc/${nixFile}"
+  elif [[ -f "./${nixFile}" ]]; then
+    NIX_FILE="./${nixFile}"
   else
-    echo "Error: obsidian-export.nix not found"
-    echo "Usage: obsidian-activate.sh [path/to/obsidian-export.nix]"
+    echo "Error: ${nixFile} not found"
+    echo "Usage: obsidian-activate.sh [path/to/${nixFile}]"
     exit 1
   fi
 fi
@@ -267,7 +268,7 @@ echo "Applying Obsidian settings from: $NIX_FILE"
 
 # Evaluate Nix file to JSON using nix eval
 if ! command -v nix &> /dev/null; then
-  echo "Error: nix not found. Required for parsing obsidian-export.nix"
+  echo "Error: nix not found. Required for parsing ${nixFile}"
   exit 1
 fi
 

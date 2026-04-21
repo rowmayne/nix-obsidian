@@ -1,5 +1,6 @@
 {
   "author": "rowmayne",
+  "authorUrl": "https://github.com/rowmayne",
   "description": "Export and import Obsidian settings and plugins as Nix.",
   "id": "nix-obsidian",
   "isDesktopOnly": true,

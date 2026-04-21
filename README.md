@@ -86,6 +86,10 @@ environment.etc."obsidian.nix".source = ./dotfiles/obsidian.nix;
 environment.etc."obsidian-activate.sh".source = ./dotfiles/obsidian-activate.sh;
 ```
 
+## Limitations
+
+The import parser handles literal Nix values only: strings, numbers, booleans, null, arrays, and attribute sets. If you hand-edit the exported `.nix` file and add Nix-specific syntax — string interpolation (`${...}`), function calls, `let`/`in` expressions, or `import` — the import command will fail or silently corrupt those values. Keep the file as plain data; use the activation script for evaluated Nix. Feel free to fix this, I do not know when I will get around to this.
+
 ## Sync workflow
 
 ```bash
