@@ -1,0 +1,9 @@
+{
+  "author": "rowmayne",
+  "description": "Export and import Obsidian settings and plugins as Nix.",
+  "id": "nix-obsidian",
+  "isDesktopOnly": true,
+  "minAppVersion": "0.15.0",
+  "name": "Nix Obsidian",
+  "version": "1.0.0"
+}
