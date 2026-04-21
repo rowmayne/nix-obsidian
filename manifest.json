@@ -1,10 +1,10 @@
 {
   "author": "rowmayne",
   "authorUrl": "https://github.com/rowmayne",
-  "description": "Export and import Obsidian settings and plugins as Nix.",
-  "id": "nix-obsidian",
+  "description": "Export and import vault settings and plugins as Nix.",
+  "id": "nixsync",
   "isDesktopOnly": true,
   "minAppVersion": "0.15.0",
-  "name": "Nix Obsidian",
+  "name": "Nixsync",
   "version": "1.0.0"
 }

@@ -1,6 +1,6 @@
-# nix-obsidian
+# nixsync
 
-Obsidian plugin to export and import settings as Nix.
+Export and import vault settings and plugins as Nix.
 
 ## What it does
 

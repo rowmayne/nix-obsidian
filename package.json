@@ -1,7 +1,7 @@
 {
-  "name": "nix-obsidian",
+  "name": "nixsync",
   "version": "1.0.0",
-  "description": "Export and import Obsidian settings and plugins as Nix.",
+  "description": "Export and import vault settings and plugins as Nix.",
   "main": "main.js",
   "author": "rowmayne",
   "license": "MIT"
